@@ -1,6 +1,6 @@
 {
   "name": "lzt-viewer-bot",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -20,7 +20,7 @@
     "@bbob/parser": "^4.4.1",
     "@bbob/plugin-helper": "^4.5.0",
     "@bbob/preset": "^4.4.1",
-    "@harperfast/rocksdb-js": "^2.14.0",
+    "@harperfast/rocksdb-js": "2.15.0",
     "@mtcute/bun": "^0.32.8",
     "@mtcute/dispatcher": "^0.32.8",
     "@mtcute/html-parser": "^0.32.8",

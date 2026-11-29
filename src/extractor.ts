@@ -134,6 +134,19 @@ export const extractFromUrl = (url: URL): ExtractedLink | undefined => {
     return undefined;
   }
 
+  if (url.hash.startsWith("#post-")) {
+    const postUrl = new URL(`/posts/${url.hash.slice(6)}`, url.origin);
+    const postExtractor = extractors.find((extractor) => extractor.id === "post");
+    const postMatch = postExtractor?.check(postUrl);
+    if (postExtractor && postMatch) {
+      return {
+        id: "post",
+        priority: 555,
+        value: postExtractor.extract(postMatch),
+      } as ExtractedLink;
+    }
+  }
+
   for (const extractor of extractors) {
     const match = extractor.check(url);
     if (!match) {

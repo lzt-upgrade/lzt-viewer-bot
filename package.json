@@ -1,11 +1,11 @@
 {
   "name": "lzt-viewer-bot",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "lint": "bunx oxlint",
-    "lint:fix": "bunx oxlint --fix",
+    "lint": "bun x oxlint",
+    "lint:fix": "bun x oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "dev": "bun --watch ./src/main.ts",

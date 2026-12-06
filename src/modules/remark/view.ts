@@ -66,6 +66,13 @@ export abstract class RemarkAdmin {
               action: "add_to_user",
             }),
           ),
+          BotKeyboard.callback(
+            i18n.userCustomRemarkAdmin.importUsers,
+            RemarkActionButton.build({
+              id: String(remark.id),
+              action: "import_users",
+            }),
+          ),
         ],
         [
           BotKeyboard.callback(

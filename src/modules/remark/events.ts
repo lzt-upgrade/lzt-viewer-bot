@@ -22,8 +22,10 @@ type RemarkCreatePendingFlow = {
   expiresAt: number;
 };
 
+type RemarkActionKind = "addToUser" | "importUsers" | "takeoffRemark";
+
 type RemarkActionPendingFlow = {
-  kind: "addToUser" | "takeoffRemark";
+  kind: RemarkActionKind;
   remarkId: number;
   expiresAt: number;
 };
@@ -53,11 +55,7 @@ const startCreateFlow = (adminId: number) => {
   });
 };
 
-const startRemarkActionFlow = (
-  adminId: number,
-  remarkId: number,
-  kind: "addToUser" | "takeoffRemark",
-) => {
+const startRemarkActionFlow = (adminId: number, remarkId: number, kind: RemarkActionKind) => {
   remarkPendingFlow.set(adminId, {
     kind,
     remarkId,
@@ -158,6 +156,26 @@ export function registerRemarkButtons(dp: Dispatcher) {
     await upd.answer({});
     await upd.client.sendText(upd.user, i18n.userCustomRemarkAdmin.sendUserInfo);
     startRemarkActionFlow(upd.user.id, remark.id, "takeoffRemark");
+  });
+
+  dp.onCallbackQuery(RemarkActionButton.filter({ action: "import_users" }), async (upd) => {
+    const remarkId = Number(upd.match.id);
+    if (!isDMWithAdmin(upd.chat.id, upd.user.id) || Number.isNaN(remarkId)) {
+      return await upd.answer({
+        text: i18n.shared.forbidden,
+      });
+    }
+
+    const remark = await RemarkService.get(remarkId);
+    if (!remark) {
+      return await upd.answer({
+        text: i18n.userCustomRemarkAdmin.remarkNotFound,
+      });
+    }
+
+    await upd.answer({});
+    await upd.client.sendText(upd.user, i18n.userCustomRemarkAdmin.sendImportUsers);
+    startRemarkActionFlow(upd.user.id, remark.id, "importUsers");
   });
 
   dp.onCallbackQuery(RemarkUsersByBadgeButton.filter({}), async (upd) => {
@@ -370,6 +388,43 @@ async function handleTakeoffBadgeInput(
   return true;
 }
 
+function parseUserIdsFromText(text: string): number[] {
+  return text
+    .split("\n")
+    .map((line) => Number(line.trim().split(",", 1)[0]))
+    .filter((id) => !Number.isNaN(id) && id > 0);
+}
+
+async function handleImportUsersInput(
+  pending: RemarkActionPendingFlow,
+  adminId: number,
+  text: string,
+  msg: MessageContext,
+) {
+  const userIds = parseUserIdsFromText(text);
+  if (!userIds.length) {
+    await msg.answerText(i18n.userCustomRemarkAdmin.failedToParseImportUsers);
+    return true;
+  }
+
+  remarkPendingFlow.delete(adminId);
+
+  try {
+    await msg.answerText(i18n.shared.thinking);
+    const importedUsers = await RemarkService.importUsers(pending.remarkId, userIds);
+    const totalLines = String(text.split("\n").length);
+    const importedCount = String(importedUsers.length);
+    await msg.answerText(
+      html`${i18n.userCustomRemarkAdmin.importedUsersCount}: <b>${importedCount}</b>/${totalLines}`,
+    );
+  } catch (error) {
+    console.error("Failed to import users, because", error);
+    await msg.answerText(i18n.userCustomRemarkAdmin.failedToImportUsers);
+  }
+
+  return true;
+}
+
 export async function handleBadgeInput(msg: MessageContext): Promise<boolean> {
   const adminId = msg.sender.id;
   if (!dmFilter(msg) || !isAdmin(adminId)) {
@@ -405,6 +460,9 @@ export async function handleBadgeInput(msg: MessageContext): Promise<boolean> {
       break;
     case "takeoffRemark":
       await handleTakeoffBadgeInput(pending, adminId, text, msg);
+      break;
+    case "importUsers":
+      await handleImportUsersInput(pending, adminId, text, msg);
       break;
   }
 

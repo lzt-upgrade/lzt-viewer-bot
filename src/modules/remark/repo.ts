@@ -36,6 +36,15 @@ export abstract class RemarkRepo {
     return await adminDb.deleteFrom("remark").where("id", "=", remarkId).execute();
   }
 
+  static async importUsers(remarkId: number, userIds: number[]) {
+    return await adminDb
+      .insertInto("user_remarks")
+      .values(userIds.map((userId) => ({ userId, remarkId })))
+      .onConflict((oc) => oc.columns(["userId", "remarkId"]).doNothing())
+      .returningAll()
+      .execute();
+  }
+
   static async getUniqueUsersByRemark(remarkId: number) {
     return (
       await adminDb

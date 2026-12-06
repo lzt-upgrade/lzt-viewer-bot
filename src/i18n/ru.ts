@@ -122,7 +122,13 @@ export default {
     remarkCreated: "Метка создана",
     createHelpInfo: "Пришлите текст метки одним сообщением. /cancel — отменить",
     sendUserInfo: "Пришлите ID пользователя LZT или ссылку на его профиль. /cancel — отменить",
+    sendImportUsers:
+      "Пришлите список айди пользователей LZT для импорта (1 строка = 1 пользователь). /cancel — отменить",
     invalidUserId: "Введен некорректный ID пользователя или ссылка на профиль",
+    failedToParseImportUsers: "Не удалось распарсить список пользователей. Проверьте формат",
+    failedToImportUsers: "Не удалось импортировать пользователей. Попробуйте снова",
+    importedUsersCount: "Импортировано пользователей",
+    importUsers: "Импортировать",
     remarkAssigned: "Метка выдана",
     failedToAssignTryAgain: "Не удалось выдать метку. Попробуйте снова",
     failedToTakeoffTryAgain: "Не удалось снять метку. Попробуйте снова",

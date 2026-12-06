@@ -18,6 +18,10 @@ export abstract class RemarkService {
     return await RemarkRepo.delete(remarkId);
   }
 
+  static async importUsers(remarkId: number, userIds: number[]) {
+    return await RemarkRepo.importUsers(remarkId, userIds);
+  }
+
   static async getUsersByRemarkId(remarkId: number, offset = 0, pageSize = 10) {
     const remark = await this.get(remarkId);
     if (!remark) {

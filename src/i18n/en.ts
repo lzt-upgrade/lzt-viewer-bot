@@ -122,7 +122,13 @@ export default {
     remarkCreated: "Remark created",
     createHelpInfo: "Send the remark text in a single message. /cancel — to cancel",
     sendUserInfo: "Send the LZT user ID or a link to profile. /cancel — to cancel",
+    sendImportUsers:
+      "Send the list of LZT user IDs for import (1 line = 1 user ID). /cancel — to cancel",
     invalidUserId: "Invalid user ID or profile link",
+    failedToParseImportUsers: "Failed to parse the list of users. Check the format",
+    failedToImportUsers: "Failed to import users. Try again",
+    importedUsersCount: "Imported users count",
+    importUsers: "Import",
     remarkAssigned: "Remark assigned",
     failedToAssignTryAgain: "Failed to assign remark. Try again",
     failedToTakeoffTryAgain: "Failed to take off remark. Try again",

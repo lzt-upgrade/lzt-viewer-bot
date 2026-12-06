@@ -47,7 +47,7 @@ export abstract class UserView {
     })();
 
     const messageHead = html`<b>👤 ${i18n.user.main}:</b>
-      <a href="${user.link}">${user.username}</a> | 🆔 <a href="${user.link}">${user.id}</a> <br />
+      <a href="${user.link}">${user.username}</a> | 🆔 <code>${user.id}</code> <br />
       <b>💫 ${i18n.user.group}:</b> ${user.group}<br />
       <b>🖥 ${i18n.user.predictedGroup}:</b>
       ${user.predictedGroup}<br />
